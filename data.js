@@ -46,7 +46,7 @@ const PORTFOLIO_DATA = {
       links: [
         { label: "Eutropia IT", url: "https://eutropia-it.com/", kind: "company" },
         { label: "Live Web App (Vercel)", url: "https://myonez.vercel.app/", kind: "live" },
-        { label: "Download Android APK", url: "https://expo.dev/artifacts/eas/o4byyAWY6H37KXXvcSybVVGN2TFyY6z7UInJzQwFXco.apk", kind: "apk" }
+        { label: "Download Android APK", url: "https://drive.google.com/file/d/1viYbSI0pObRfRJevBQwPaeUr94nq0zBm/view?usp=sharing", kind: "apk" }
       ]
     }
   ],
@@ -138,7 +138,7 @@ const PORTFOLIO_DATA = {
       repoUrl: "https://github.com/0Junaid0/MyoneZ",
       demoUrl: "https://myonez.vercel.app/",
       demoLabel: "Live Web App (Vercel)",
-      apkUrl: "https://expo.dev/artifacts/eas/o4byyAWY6H37KXXvcSybVVGN2TFyY6z7UInJzQwFXco.apk",
+      apkUrl: "https://drive.google.com/file/d/1viYbSI0pObRfRJevBQwPaeUr94nq0zBm/view?usp=sharing",
       summary: "Built and deployed during my internship at Eutropia IT (Aug–Dec 2026): a cross-platform Pocket CRM featuring a Django REST API, Vercel-hosted web app, and Expo React Native Android APK with AI-assisted drafting and 6-digit OTP authentication.",
       highlights: [
         "Built and shipped end-to-end during my Software Engineering Internship at Eutropia IT (Aug–Dec 2026)",

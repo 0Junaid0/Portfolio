@@ -556,7 +556,7 @@
               `Website     : ${e.companyUrl}`,
               `Deliverable : ${e.summary}`,
               `Live Web    : https://myonez.vercel.app/`,
-              `Android APK : https://expo.dev/artifacts/eas/o4byyAWY6H37KXXvcSybVVGN2TFyY6z7UInJzQwFXco.apk`
+              `Android APK : https://drive.google.com/file/d/1viYbSI0pObRfRJevBQwPaeUr94nq0zBm/view?usp=sharing`
             ].join("\n")
           );
           break;
@@ -824,7 +824,7 @@
       { title: "Copy Email Address", sub: profile.email, type: "Contact", run: () => copyText(profile.email, "Email copied!") },
       { title: "Jump to Experience", sub: "Software Engineering Intern @ Eutropia IT", type: "Section", run: () => $("#experience").scrollIntoView({ behavior: "smooth" }) },
       { title: "Open MyoneZ Live Web App", sub: "https://myonez.vercel.app/", type: "Live", run: () => window.open("https://myonez.vercel.app/", "_blank", "noopener") },
-      { title: "Download MyoneZ Android APK", sub: "Expo EAS Android build", type: "APK", run: () => window.open("https://expo.dev/artifacts/eas/o4byyAWY6H37KXXvcSybVVGN2TFyY6z7UInJzQwFXco.apk", "_blank", "noopener") },
+      { title: "Download MyoneZ Android APK", sub: "Expo EAS Android build", type: "APK", run: () => window.open("https://drive.google.com/file/d/1viYbSI0pObRfRJevBQwPaeUr94nq0zBm/view?usp=sharing", "_blank", "noopener") },
       { title: "Visit Eutropia IT", sub: "https://eutropia-it.com/", type: "External", run: () => window.open("https://eutropia-it.com/", "_blank", "noopener") },
       { title: "Jump to Projects", sub: "Interactive project showcase", type: "Section", run: () => $("#projects").scrollIntoView({ behavior: "smooth" }) },
       { title: "Jump to Terminal", sub: "Live portfolio CLI shell", type: "Section", run: () => { $("#terminal").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#terminalInput").focus(), 350); } },
