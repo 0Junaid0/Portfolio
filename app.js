@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (() => {
-  const { profile, experience, projects, skills, timeline } = PORTFOLIO_DATA;
+  const { profile, experience, education, achievements, projects, skills, timeline } = PORTFOLIO_DATA;
 
   // State
   let activeCategory = "all";
@@ -518,14 +518,34 @@
         case "whoami":
           print(
             [
-              `<span class="term-accent">${profile.name} (@${profile.handle})</span> — ${profile.tagline}`,
+              `<span class="term-accent">${profile.fullName} (@${profile.handle})</span> — ${profile.tagline}`,
               `Experience  : Software Engineering Intern @ Eutropia IT (Aug – Dec 2026)`,
-              `Institution : ${profile.institution} (${profile.location})`,
-              `Focus       : Multi-tenant SaaS, FastAPI/Django APIs, Multimodal Vision, P2P Systems`,
+              `Education   : ${education.degree}, ${education.institution} (VC List x2, Dean's List)`,
+              `Contact     : ${profile.email} | ${profile.phone}`,
               `GitHub      : ${profile.githubUrl}`
             ].join("\n")
           );
           break;
+
+        case "education":
+        case "edu":
+          print(
+            [
+              `<span class="term-accent">${education.degree}</span> — ${education.institution}`,
+              ...education.honors.map((h) => `  • ${h.title}: ${h.detail}`),
+              `Coursework  : ${education.coursework.join(", ")}`
+            ].join("\n")
+          );
+          break;
+
+        case "cv": {
+          const a = document.createElement("a");
+          a.href = profile.cvFile;
+          a.download = profile.cvFile;
+          a.click();
+          print(`<span class="term-accent">Downloading ${profile.cvFile}...</span>`);
+          break;
+        }
 
         case "experience":
         case "exp": {
@@ -726,9 +746,51 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. Engineering Journey Timeline
+  // 8. Education, Achievements & Engineering Journey Timeline
   // --------------------------------------------------------------------------
   function initTimeline() {
+    const credGrid = $("#credentialsGrid");
+    if (credGrid && education && achievements) {
+      credGrid.innerHTML = `
+        <article class="credential-card spotlight-card">
+          <div class="credential-eyebrow">Education &amp; Academic Honors</div>
+          <h3 class="credential-title">${education.degree}</h3>
+          <p class="credential-sub">${education.institution} · ${education.location}</p>
+          <ul class="credential-list">
+            ${education.honors
+              .map(
+                (h) => `
+                <li>
+                  <div class="credential-item-title">${h.title}</div>
+                  <div class="credential-item-meta">${h.detail}${h.pdfUrl ? ` · <a href="${h.pdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Certificate [PDF] ↗</a>` : ""}</div>
+                </li>`
+              )
+              .join("")}
+          </ul>
+          <div class="coursework-tags">
+            ${education.coursework.map((c) => `<span class="tag">${c}</span>`).join("")}
+          </div>
+        </article>
+
+        <article class="credential-card spotlight-card">
+          <div class="credential-eyebrow">Achievements &amp; Certifications</div>
+          <h3 class="credential-title">Competitions &amp; Showcases</h3>
+          <p class="credential-sub">Inter-university hackathons &amp; software project showcases</p>
+          <ul class="credential-list">
+            ${achievements
+              .map(
+                (a) => `
+                <li>
+                  <div class="credential-item-title">${a.title}</div>
+                  <div class="credential-item-meta">${a.org} · ${a.date}${a.pdfUrl ? ` · <a href="${a.pdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Certificate [PDF] ↗</a>` : ""}</div>
+                  <div class="credential-item-meta">${a.detail}</div>
+                </li>`
+              )
+              .join("")}
+          </ul>
+        </article>`;
+    }
+
     $("#timeline").innerHTML = timeline
       .map(
         (item) => `
@@ -758,6 +820,8 @@
         type: "Project",
         run: () => openProjectModal(p.id)
       })),
+      { title: "Download Updated CV (.docx)", sub: "Mohammed_Junaid_Al_Rashid_CV_Updated.docx", type: "CV", run: () => { const a = document.createElement("a"); a.href = profile.cvFile; a.download = profile.cvFile; a.click(); showToast("Downloading CV..."); } },
+      { title: "Copy Email Address", sub: profile.email, type: "Contact", run: () => copyText(profile.email, "Email copied!") },
       { title: "Jump to Experience", sub: "Software Engineering Intern @ Eutropia IT", type: "Section", run: () => $("#experience").scrollIntoView({ behavior: "smooth" }) },
       { title: "Open MyoneZ Live Web App", sub: "https://myonez.vercel.app/", type: "Live", run: () => window.open("https://myonez.vercel.app/", "_blank", "noopener") },
       { title: "Download MyoneZ Android APK", sub: "Expo EAS Android build", type: "APK", run: () => window.open("https://expo.dev/artifacts/eas/o4byyAWY6H37KXXvcSybVVGN2TFyY6z7UInJzQwFXco.apk", "_blank", "noopener") },
@@ -858,6 +922,12 @@
   // 10. Contact, Mobile Menu, Scroll Progress & Reveals
   // --------------------------------------------------------------------------
   function initContactAndNav() {
+    $("#copyPhoneBtn").addEventListener("click", () => {
+      copyText(profile.phone, "Phone number copied!");
+      $("#copyPhoneStatus").textContent = "Copied: " + profile.phone;
+      setTimeout(() => ($("#copyPhoneStatus").textContent = profile.phone), 2400);
+    });
+
     $("#copyGithubBtn").addEventListener("click", () => {
       copyText(profile.githubUrl, "GitHub URL copied!");
       $("#copyGithubStatus").textContent = "Copied: github.com/0Junaid0";

@@ -2,7 +2,11 @@
 const PORTFOLIO_DATA = {
   profile: {
     name: "Junaid",
+    fullName: "Mohammed Junaid-Al-Rashid",
     handle: "0Junaid0",
+    email: "junaidalrashid555@gmail.com",
+    phone: "01623264493",
+    cvFile: "Mohammed_Junaid_Al_Rashid_CV_Updated.docx",
     tagline: "Full-Stack Systems Engineer & AI/ML Researcher",
     roles: [
       "multi-tenant SaaS platforms.",
@@ -44,6 +48,52 @@ const PORTFOLIO_DATA = {
         { label: "Live Web App (Vercel)", url: "https://myonez.vercel.app/", kind: "live" },
         { label: "Download Android APK", url: "https://expo.dev/artifacts/eas/o4byyAWY6H37KXXvcSybVVGN2TFyY6z7UInJzQwFXco.apk", kind: "apk" }
       ]
+    }
+  ],
+
+  education: {
+    degree: "B.Sc. in Computer Science & Engineering",
+    institution: "University of Asia Pacific (UAP)",
+    location: "Dhaka, Bangladesh",
+    status: "Current Student",
+    honors: [
+      {
+        title: "Vice Chancellor's List of Meritorious Students — Spring 2023",
+        detail: "GPA range 3.90–4.00",
+        pdfUrl: "https://drive.google.com/file/d/19Nb69DS7ae6IbrhxOR5izUD5qYHT-g0E/view?usp=sharing"
+      },
+      {
+        title: "Vice Chancellor's List of Meritorious Students — Fall 2024",
+        detail: "GPA range 3.90–4.00",
+        pdfUrl: "https://drive.google.com/file/d/1XXNQ7MGlDlNYmgXZQmYWevmAF92SymLh/view?usp=sharing"
+      },
+      {
+        title: "Dean's List of Meritorious Students — Spring 2024",
+        detail: "GPA range 3.75–3.89",
+        pdfUrl: "https://drive.google.com/file/d/1qasFmJpFfbIDnxdFq1tz9Y0hG9wOof-I/view?usp=sharing"
+      }
+    ],
+    coursework: [
+      "Capstone Thesis (CSE 400)",
+      "Blockchain & Distributed Security Lab (CSE 433)",
+      "VLSI / Digital Logic Design"
+    ]
+  },
+
+  achievements: [
+    {
+      title: "SMUCT CSE Fest 2026 — Software Project Showcasing",
+      org: "Shanto-Mariam University of Creative Technology",
+      date: "18 July 2026",
+      detail: "Certificate of Participation for showcasing software engineering project work.",
+      pdfUrl: "https://drive.google.com/file/d/1ufihWJuD24FJntuV3ONazEKSwcUcAY6G/view?usp=sharing"
+    },
+    {
+      title: "BUP CSE Fest 2026 — Preliminary Hackathon",
+      org: "Bangladesh University of Professionals (Software / Backend Track)",
+      date: "Sep 2026",
+      detail: "Built GridWise, an LLM-assisted + PuLP Linear Programming microgrid energy optimizer.",
+      pdfUrl: "https://drive.google.com/file/d/1IoIqxx6qBKEJwZBbaN5Iym6P2MY_NG12/view?usp=drive_link"
     }
   ],
 
@@ -188,7 +238,7 @@ const PORTFOLIO_DATA = {
     {
       id: "vlsi-xilinx",
       name: "VLSI-Xilinx",
-      subtitle: "Digital Logic & Hardware Design in VHDL",
+      subtitle: "Gate-Level Digital Design in VHDL & Xilinx ISE",
       category: "systems",
       featured: false,
       language: "VHDL",
@@ -197,23 +247,24 @@ const PORTFOLIO_DATA = {
       updated: "Oct 2026",
       repoUrl: "https://github.com/0Junaid0/VLSI-Xilinx",
       demoUrl: null,
-      summary: "Hardware description modules, RTL architectures, and simulation testbenches written in VHDL targeting Xilinx VLSI/FPGA synthesis toolchains.",
+      summary: "Structural gate-level combinational and sequential digital circuits built bottom-up from NAND gates in VHDL and verified with testbenches in Xilinx ISE / ISim.",
       highlights: [
-        "Register-Transfer Level (RTL) digital circuit designs in VHDL",
-        "Structured for Xilinx synthesis, timing verification, and waveform simulation",
-        "Bridges low-level hardware engineering with software systems fundamentals"
+        "Designed combinational circuits structurally from NAND gates: 1-bit full adder and 8-bit ripple-carry adder",
+        "Designed sequential circuits: 8-bit edge-triggered register (SR latch, D latch, master-slave D flip-flop) and 4-bit accumulator",
+        "Built bottom-up from reusable gate/module libraries and verified via Xilinx ISim testbench simulations"
       ],
-      stack: ["VHDL", "Xilinx", "RTL Design", "Digital Logic", "FPGA"],
+      stack: ["VHDL", "Xilinx ISE", "Xilinx ISim", "RTL / Gate-Level Design", "Digital Logic"],
       architecture: [
-        { step: "RTL Spec", detail: "Behavioral & Structural VHDL Entity/Architecture Modules" },
-        { step: "Simulation", detail: "Testbench Waveform Verification & Logic Validation" },
-        { step: "Synthesis", detail: "Xilinx Toolchain Mapping & Hardware Gate Optimization" }
+        { step: "NAND Primitives", detail: "Reusable gate & logic module libraries built from NAND gates" },
+        { step: "Combinational", detail: "1-Bit Full Adder & 8-Bit Ripple-Carry Adder" },
+        { step: "Sequential", detail: "SR/D Latches, Master-Slave D Flip-Flop, 8-Bit Register & 4-Bit Accumulator" },
+        { step: "Simulation", detail: "VHDL Testbenches & Waveform Verification in Xilinx ISim" }
       ]
     },
     {
       id: "cartzilla",
-      name: "Cartzilla & Ecommerce",
-      subtitle: "Full-Stack Django E-Commerce Platforms",
+      name: "Cartzilla: Multi-Role E-Commerce",
+      subtitle: "Django Marketplace with Price Bargaining & Seller Verification",
       category: "web",
       featured: false,
       language: "Python",
@@ -222,17 +273,17 @@ const PORTFOLIO_DATA = {
       updated: "May 2025",
       repoUrl: "https://github.com/0Junaid0/cartzilla",
       demoUrl: null,
-      summary: "Full-stack e-commerce web applications built with Django and Python featuring product catalogs, shopping cart workflows, database migrations, and storefront UI.",
+      summary: "Multi-role Django e-commerce marketplace featuring customer and seller accounts, seller verification, 1–5 star reviews, and an interactive buyer-seller price-bargaining workflow.",
       highlights: [
-        "Django MTV architecture with relational ORM models and migrations",
-        "Complete storefront browsing, cart management, and checkout workflow",
-        "Clean virtual-environment setup and modular Django app layout"
+        "Multi-role Django marketplace with separate customer and seller accounts, seller verification, and product/category management",
+        "Interactive price-bargaining workflow supporting buyer offers and seller accept/reject responses",
+        "Full shopping cart, checkout, 1–5 star product review system, and order tracking with payment method and order status"
       ],
-      stack: ["Python", "Django", "HTML", "CSS", "SQLite / PostgreSQL"],
+      stack: ["Python", "Django", "SQLite", "HTML5", "CSS3", "Bootstrap"],
       architecture: [
-        { step: "Storefront", detail: "Responsive Django Templates & Storefront Catalog UI" },
-        { step: "Views & Cart", detail: "Django Views, Session Cart & Order Processing" },
-        { step: "Data Layer", detail: "Django ORM Models & Automated Schema Migrations" }
+        { step: "Multi-Role Auth", detail: "Customer & Seller Accounts + Seller Verification" },
+        { step: "Bargaining & Reviews", detail: "Buyer Offer / Seller Accept-Reject & 1–5 Star Ratings" },
+        { step: "Orders & Data", detail: "Cart, Checkout, Order Status Tracking & Django ORM (SQLite)" }
       ]
     },
     {
@@ -262,26 +313,27 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "voluntree",
-      name: "Voluntree",
-      subtitle: "Community Volunteering Web Platform",
+      name: "Voluntree 2.0",
+      subtitle: "Role-Based Volunteer & NGO Coordination Platform",
       category: "web",
       featured: false,
-      language: "JavaScript",
-      languageColor: "#f1e05a",
+      language: "Python",
+      languageColor: "#3572A5",
       year: "2025",
       updated: "Oct 2025",
-      repoUrl: "https://github.com/0Junaid0/voluntree",
+      repoUrl: "https://github.com/0Junaid0/voluntree2.0",
       demoUrl: null,
-      summary: "Web platform connecting volunteers with community initiatives, evolved across Voluntree and Voluntree 2.0 with modern HTML, CSS, and JavaScript.",
+      summary: "Role-based Django coordination platform with dedicated volunteer, NGO, and admin modules featuring NGO verification, skill-tagged event posting, logged hours, and certificate uploads.",
       highlights: [
-        "Built for community engagement and volunteer event discovery",
-        "Iterated across v1 (HTML/CSS) and collaborative v2.0 (JavaScript)",
-        "Clean frontend architecture focused on accessibility and usability"
+        "Separate volunteer, NGO, and admin modules including NGO verification and event posting with location, date, and required skills",
+        "Volunteer application workflow with real-time status tracking, skill profiles, logged service hours, and certificate uploads",
+        "Evolved across Voluntree v1 and Voluntree 2.0 with Django, SQLite, HTML/CSS, and JavaScript"
       ],
-      stack: ["JavaScript", "HTML5", "CSS3", "Git Collaboration"],
+      stack: ["Python", "Django", "SQLite", "JavaScript", "HTML5", "CSS3"],
       architecture: [
-        { step: "Discovery UI", detail: "Volunteer Opportunity Listings & Event Cards" },
-        { step: "Interactivity", detail: "Client-Side JavaScript Filtering & Participation Flows" }
+        { step: "Role Modules", detail: "Volunteer, NGO & Admin Portals + NGO Verification" },
+        { step: "Events & Matching", detail: "Skill-Tagged Event Posting & Application Status Tracking" },
+        { step: "Impact Records", detail: "Volunteer Profiles, Logged Hours & Certificate Uploads" }
       ]
     }
   ],
@@ -296,7 +348,7 @@ const PORTFOLIO_DATA = {
     ],
     "AI / ML & Vision": [
       { name: "YOLO11-Pose & DeepSORT", level: 88, projects: ["attention-model"] },
-      { name: "L2CS-Net & Multimodal Fusion", level: 85, projects: ["attention-model"] },
+      { name: "L2CS-Net, OpenSeeFace & Fusion", level: 85, projects: ["attention-model"] },
       { name: "LLM Integration (OpenAI / Gemini)", level: 90, projects: ["gridwise", "myonez", "taskflow"] },
       { name: "Linear Programming (PuLP / CBC)", level: 84, projects: ["gridwise"] },
       { name: "PyTorch & OpenCV", level: 82, projects: ["attention-model"] }
@@ -311,9 +363,9 @@ const PORTFOLIO_DATA = {
     "Systems & DevOps": [
       { name: "TCP Sockets & P2P Protocols", level: 88, projects: ["p2p-network"] },
       { name: "Docker & Docker Compose", level: 86, projects: ["taskflow", "myonez", "gridwise"] },
-      { name: "VHDL & Xilinx VLSI", level: 78, projects: ["vlsi-xilinx"] },
+      { name: "VHDL & Xilinx ISE / ISim", level: 80, projects: ["vlsi-xilinx"] },
       { name: "Pytest, Ruff & CI/CD", level: 85, projects: ["gridwise", "taskflow", "myonez"] },
-      { name: "Java & OOP Architecture", level: 82, projects: ["quiz-javafx"] }
+      { name: "Java, C & C++", level: 82, projects: ["quiz-javafx"] }
     ]
   },
 
