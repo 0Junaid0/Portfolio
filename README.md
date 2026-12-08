@@ -17,6 +17,3 @@ Open `index.html` directly in any browser, or run a local server:
 npx serve .
 ```
 
-## Deploy
-- **GitHub Pages**: Push this folder to `0Junaid0/0Junaid0.github.io` (or enable Pages on any repo).
-- **Vercel / Netlify**: Import the repository — no build step required.
