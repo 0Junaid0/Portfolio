@@ -1,4 +1,4 @@
-# Junaid (0Junaid0) — Interactive Developer Portfolio
+# Junaid (0Junaid0)
 
 An interactive, zero-build developer portfolio built from [github.com/0Junaid0](https://github.com/0Junaid0).
 
