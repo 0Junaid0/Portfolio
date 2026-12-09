@@ -45,7 +45,7 @@ const PORTFOLIO_DATA = {
       ],
       links: [
         { label: "Eutropia IT", url: "https://eutropia-it.com/", kind: "company" },
-        { label: "Live Web App (Vercel)", url: "https://myonez.vercel.app/", kind: "live" },
+        { label: "Live Web App (Vercel)", url: "https://myone-z.vercel.app/", kind: "live" },
         { label: "Download Android APK", url: "https://drive.google.com/file/d/1viYbSI0pObRfRJevBQwPaeUr94nq0zBm/view?usp=sharing", kind: "apk" }
       ]
     }
@@ -136,7 +136,7 @@ const PORTFOLIO_DATA = {
       year: "2026",
       updated: "Dec 2026",
       repoUrl: "https://github.com/0Junaid0/MyoneZ",
-      demoUrl: "https://myonez.vercel.app/",
+      demoUrl: "https://myone-z.vercel.app/",
       demoLabel: "Live Web App (Vercel)",
       apkUrl: "https://drive.google.com/file/d/1viYbSI0pObRfRJevBQwPaeUr94nq0zBm/view?usp=sharing",
       summary: "Built and deployed during my internship at Eutropia IT (Aug–Dec 2026): a cross-platform Pocket CRM featuring a Django REST API, Vercel-hosted web app, and Expo React Native Android APK with AI-assisted drafting and 6-digit OTP authentication.",
@@ -375,7 +375,7 @@ const PORTFOLIO_DATA = {
       title: "Software Engineering Intern — Built & Shipped MyoneZ",
       org: "Eutropia IT (eutropia-it.com)",
       orgUrl: "https://eutropia-it.com/",
-      description: "Worked as a Software Engineering Intern at Eutropia IT from August to December 2026. Architected, built, and deployed the MyoneZ Personal Relationship Manager across Django, PostgreSQL, Vercel (myonez.vercel.app), and an Expo EAS Android APK."
+      description: "Worked as a Software Engineering Intern at Eutropia IT from August to December 2026. Architected, built, and deployed the MyoneZ Personal Relationship Manager across Django, PostgreSQL, Vercel (myone-z.vercel.app), and an Expo EAS Android APK."
     },
     {
       period: "Late 2026",
